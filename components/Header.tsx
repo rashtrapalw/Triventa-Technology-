@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
+import BlurText from "@/components/ui/BlurText";
 import { nav } from "@/lib/data";
 
 export default function Header() {
@@ -27,7 +28,14 @@ export default function Header() {
           className="mt-0 flex min-w-[250px] items-center justify-center gap-2 rounded-b-[24px] bg-[#262626] px-6 py-2 text-white shadow-[0_10px_30px_rgba(0,0,0,0.16)]"
         >
           <span className="h-2 w-2 rounded-full bg-emerald-400" />
-          <span className="text-xs font-medium">Available for New Projects</span>
+          <BlurText
+            as="span"
+            text="Available for New Projects"
+            animateBy="words"
+            delay={40}
+            stepDuration={0.24}
+            className="text-xs font-medium"
+          />
         </motion.div>
       </div>
 
@@ -46,7 +54,14 @@ export default function Header() {
             href="#hero"
             className="justify-self-start font-display text-[2rem] leading-none font-semibold tracking-tight text-accent"
           >
-            Triventa<span className="text-accent">.</span>
+            <BlurText
+              as="span"
+              text="Triventa."
+              animateBy="letters"
+              delay={35}
+              stepDuration={0.2}
+              className="inline-flex"
+            />
           </Link>
 
           <nav className="hidden items-center gap-8 justify-self-center md:flex">
@@ -56,7 +71,14 @@ export default function Header() {
                 href={item.href}
                 className="group relative text-sm font-medium text-ink-muted transition-colors hover:text-ink"
               >
-                {item.label}
+                <BlurText
+                  as="span"
+                  text={item.label}
+                  animateBy="letters"
+                  delay={22}
+                  stepDuration={0.18}
+                  className="inline-flex"
+                />
                 <span className="absolute -bottom-1 left-0 h-px w-0 bg-accent transition-all duration-300 group-hover:w-full" />
               </Link>
             ))}
@@ -67,7 +89,14 @@ export default function Header() {
               href="#contact"
               className="rounded-full bg-[#5b5b5b] px-5 py-2.5 text-sm font-medium text-white shadow-[0_12px_20px_rgba(0,0,0,0.16)] transition-transform hover:scale-[1.03]"
             >
-              Contact
+              <BlurText
+                as="span"
+                text="Contact"
+                animateBy="letters"
+                delay={20}
+                stepDuration={0.18}
+                className="inline-flex"
+              />
             </Link>
           </div>
 
@@ -106,7 +135,14 @@ export default function Header() {
                 onClick={() => setOpen(false)}
                 className="mt-2 rounded-full bg-dark px-5 py-3 text-center text-sm font-medium text-white"
               >
-                Contact
+                <BlurText
+                  as="span"
+                  text="Contact"
+                  animateBy="letters"
+                  delay={20}
+                  stepDuration={0.18}
+                  className="inline-flex justify-center"
+                />
               </Link>
             </nav>
           </motion.div>

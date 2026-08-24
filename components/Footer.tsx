@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { Phone, Mail, MapPin } from "lucide-react";
-import { footerServices, footerLinks, contactInfo } from "@/lib/data";
+import BlurText from "@/components/ui/BlurText";
+import { contactInfo, footerLinks, footerServices } from "@/lib/data";
 
 export default function Footer() {
   return (
@@ -19,27 +20,46 @@ export default function Footer() {
 
         <div className="relative grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
           <div className="lg:col-span-1">
-            <span className="font-display text-xl font-semibold">
-              Triventa<span className="text-accent">.</span>
-            </span>
-            <p className="mt-4 max-w-xs text-sm text-white/60">
-              Smart IT &amp; AI Solutions for modern businesses in Pune,
-              Maharashtra.
-            </p>
+            <BlurText
+              as="span"
+              text="Triventa."
+              animateBy="letters"
+              delay={24}
+              stepDuration={0.18}
+              className="font-display text-xl font-semibold"
+            />
+            <BlurText
+              as="p"
+              text="Smart IT & AI Solutions for modern businesses in Pune, Maharashtra."
+              delay={20}
+              stepDuration={0.2}
+              className="mt-4 max-w-xs text-sm text-white/60"
+            />
           </div>
 
           <div>
-            <h4 className="text-sm font-semibold text-white/50">
-              Quick Links
-            </h4>
+            <BlurText
+              as="h4"
+              text="Quick Links"
+              delay={20}
+              stepDuration={0.18}
+              className="text-sm font-semibold text-white/50"
+            />
             <ul className="mt-4 space-y-3">
-              {footerLinks.map((l) => (
-                <li key={l.label}>
+              {footerLinks.map((link) => (
+                <li key={link.label}>
                   <Link
-                    href={l.href}
+                    href={link.href}
                     className="text-sm text-white/80 transition-colors hover:text-accent"
                   >
-                    {l.label}
+                    <BlurText
+                      as="span"
+                      text={link.label}
+                      animateBy="letters"
+                      delay={16}
+                      stepDuration={0.16}
+                      className="inline-flex"
+                    />
                   </Link>
                 </li>
               ))}
@@ -47,38 +67,78 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="text-sm font-semibold text-white/50">Services</h4>
+            <BlurText
+              as="h4"
+              text="Services"
+              delay={20}
+              stepDuration={0.18}
+              className="text-sm font-semibold text-white/50"
+            />
             <ul className="mt-4 space-y-3">
-              {footerServices.map((s) => (
-                <li key={s} className="text-sm text-white/80">
-                  {s}
+              {footerServices.map((service) => (
+                <li key={service}>
+                  <BlurText
+                    as="span"
+                    text={service}
+                    delay={16}
+                    stepDuration={0.16}
+                    className="text-sm text-white/80"
+                  />
                 </li>
               ))}
             </ul>
           </div>
 
           <div>
-            <h4 className="text-sm font-semibold text-white/50">Contact</h4>
+            <BlurText
+              as="h4"
+              text="Contact"
+              delay={20}
+              stepDuration={0.18}
+              className="text-sm font-semibold text-white/50"
+            />
             <ul className="mt-4 space-y-3 text-sm text-white/80">
               <li className="flex items-center gap-2">
                 <Phone size={14} className="text-accent" />
-                {contactInfo.phone}
+                <BlurText
+                  as="span"
+                  text={contactInfo.phone}
+                  delay={12}
+                  stepDuration={0.16}
+                  className="inline-flex"
+                />
               </li>
               <li className="flex items-center gap-2 break-all">
                 <Mail size={14} className="shrink-0 text-accent" />
-                {contactInfo.email}
+                <BlurText
+                  as="span"
+                  text={contactInfo.email}
+                  delay={12}
+                  stepDuration={0.16}
+                  className="inline-flex"
+                />
               </li>
               <li className="flex items-center gap-2">
                 <MapPin size={14} className="text-accent" />
-                {contactInfo.location}
+                <BlurText
+                  as="span"
+                  text={contactInfo.location}
+                  delay={12}
+                  stepDuration={0.16}
+                  className="inline-flex"
+                />
               </li>
             </ul>
           </div>
         </div>
 
-        <div className="relative mt-12 border-t border-white/10 pt-6 text-center text-sm text-white/50">
-          © 2026 Triventa Technologies | Made with ❤ in Pune
-        </div>
+        <BlurText
+          as="div"
+          text="© 2026 Triventa Technologies | Made with love in Pune"
+          delay={16}
+          stepDuration={0.16}
+          className="relative mt-12 justify-center border-t border-white/10 pt-6 text-center text-sm text-white/50"
+        />
       </motion.div>
     </footer>
   );

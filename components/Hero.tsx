@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import BlurText from "@/components/ui/BlurText";
 
 const container = {
   hidden: {},
@@ -45,7 +46,14 @@ export default function Hero() {
             variants={item}
             className="mb-6 inline-flex items-center rounded-full bg-[#262626] px-4 py-1.5 text-xs font-semibold tracking-[0.18em] text-white uppercase shadow-[0_10px_24px_rgba(0,0,0,0.12)]"
           >
-            Web &amp; Cloud Solutions
+            <BlurText
+              as="span"
+              text="Web & Cloud Solutions"
+              animateBy="letters"
+              delay={20}
+              stepDuration={0.16}
+              className="inline-flex"
+            />
           </motion.div>
 
           {/* <motion.div
@@ -69,27 +77,55 @@ export default function Hero() {
             variants={item}
             className="max-w-5xl font-display text-[2.85rem] leading-[0.98] font-semibold tracking-[-0.06em] text-ink sm:text-[4.5rem] md:text-[5.6rem] lg:text-[6rem]"
           >
-            <span>Turn Daily Operations</span>
+            <BlurText
+              as="span"
+              text="Turn Daily Operations"
+              delay={45}
+              stepDuration={0.26}
+              className="inline-flex justify-center"
+            />
             <br />
-            <span className="text-[rgba(19,19,19,0.58)]">into an</span>{" "}
+            <BlurText
+              as="span"
+              text="into an"
+              delay={45}
+              stepDuration={0.26}
+              className="inline-flex justify-center text-[rgba(19,19,19,0.58)]"
+            />{" "}
             <span className="inline-flex h-[0.92em] w-[0.92em] translate-y-[0.08em] items-center justify-center rounded-full bg-[linear-gradient(145deg,#f05519,#9b2400)] text-[0.34em] font-bold text-white shadow-[0_10px_24px_rgba(240,85,25,0.32)]">
               AI
             </span>{" "}
-            <span className="text-accent">Automated</span>{" "}
+            <BlurText
+              as="span"
+              text="Automated"
+              delay={45}
+              stepDuration={0.26}
+              className="inline-flex justify-center text-accent"
+            />{" "}
             <span className="inline-flex h-[0.92em] w-[0.92em] translate-y-[0.08em] items-center justify-center rounded-full bg-[linear-gradient(145deg,#252525,#545454)] text-[0.34em] font-bold text-white shadow-[0_10px_24px_rgba(0,0,0,0.18)]">
               WEB
             </span>{" "}
-            <span>Growth Engine.</span>
+            <BlurText
+              as="span"
+              text="Growth Engine."
+              delay={45}
+              stepDuration={0.26}
+              className="inline-flex justify-center"
+            />
           </motion.h1>
 
-          <motion.p
+          <motion.div
             variants={item}
             className="mt-8 max-w-2xl text-base leading-7 text-[#8a8a8a] sm:text-lg"
           >
-            From custom web applications and no-code business apps to complete
-            office IT support, we build the technology infrastructure your
-            company needs.
-          </motion.p>
+            <BlurText
+              as="p"
+              text="From custom web applications and no-code business apps to complete office IT support, we build the technology infrastructure your company needs."
+              delay={28}
+              stepDuration={0.24}
+              className="justify-center"
+            />
+          </motion.div>
 
           <motion.div
             variants={item}
@@ -116,5 +152,4 @@ export default function Hero() {
     </section>
   );
 }
-
 

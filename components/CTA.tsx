@@ -5,6 +5,7 @@ import type { CSSProperties, ReactNode, RefObject } from "react";
 import { motion } from "framer-motion";
 import { CheckCircle2 } from "lucide-react";
 import Button from "@/components/ui/Button";
+import BlurText from "@/components/ui/BlurText";
 import { ctaFeatures } from "@/lib/data";
 
 const clamp = (v: number, a: number, b: number): number =>
@@ -338,19 +339,30 @@ export default function CTA() {
           className="rounded-[36px] bg-dark shadow-[0_30px_80px_rgba(0,0,0,0.22)]"
         >
           <div className="max-w-3xl">
-            <span className="inline-flex items-center rounded-full border border-white/15 bg-white/10 px-4 py-1.5 text-xs font-semibold tracking-[0.2em] text-accent uppercase backdrop-blur-sm">
-              Your Digital Transformation Partner
-            </span>
+            <BlurText
+              as="span"
+              text="Your Digital Transformation Partner"
+              animateBy="letters"
+              delay={14}
+              stepDuration={0.16}
+              className="inline-flex items-center rounded-full border border-white/15 bg-white/10 px-4 py-1.5 text-xs font-semibold tracking-[0.2em] text-accent uppercase backdrop-blur-sm"
+            />
 
-            <h2 className="mt-6 font-display text-3xl font-semibold tracking-tight text-white sm:text-5xl">
-              Complete digital systems for modern businesses
-            </h2>
+            <BlurText
+              as="h2"
+              text="Complete digital systems for modern businesses"
+              delay={32}
+              stepDuration={0.24}
+              className="mt-6 font-display text-3xl font-semibold tracking-tight text-white sm:text-5xl"
+            />
 
-            <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-white/72 sm:text-lg">
-              From website development to AI automation and IT infrastructure
-              support, we help businesses grow with technology that is stable,
-              practical, and built to last.
-            </p>
+            <BlurText
+              as="p"
+              text="From website development to AI automation and IT infrastructure support, we help businesses grow with technology that is stable, practical, and built to last."
+              delay={18}
+              stepDuration={0.2}
+              className="mx-auto mt-5 max-w-2xl text-base leading-7 text-white/72 sm:text-lg"
+            />
 
             <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
               <Button href="#contact">Start Your Project</Button>
@@ -366,7 +378,14 @@ export default function CTA() {
                   className="flex items-center gap-2 text-sm text-white/72"
                 >
                   <CheckCircle2 size={16} className="text-accent" />
-                  {feature}
+                  <BlurText
+                    as="span"
+                    text={feature}
+                    animateBy="letters"
+                    delay={12}
+                    stepDuration={0.16}
+                    className="inline-flex"
+                  />
                 </span>
               ))}
             </div>

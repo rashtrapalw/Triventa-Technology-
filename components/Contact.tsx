@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { Phone, Mail, MapPin, MessageCircle } from "lucide-react";
 import Eyebrow from "@/components/ui/Eyebrow";
+import BlurText from "@/components/ui/BlurText";
 import { contactInfo } from "@/lib/data";
 
 const cards = [
@@ -42,24 +43,20 @@ export default function Contact() {
       <div className="mx-auto max-w-6xl">
         <div className="mx-auto max-w-2xl text-center">
           <Eyebrow>(Get in touch)</Eyebrow>
-          <motion.h2
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.6, ease: [0.44, 0, 0.56, 1] as const }}
+          <BlurText
+            as="h2"
+            text="Let's Connect"
+            delay={45}
+            stepDuration={0.28}
             className="mt-3 font-display text-3xl font-semibold tracking-tight text-ink sm:text-5xl"
-          >
-            Let&apos;s Connect
-          </motion.h2>
-          <motion.p
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.6, delay: 0.1, ease: [0.44, 0, 0.56, 1] as const }}
+          />
+          <BlurText
+            as="p"
+            text="Reach out to us for a free consultation today"
+            delay={24}
+            stepDuration={0.24}
             className="mt-4 text-ink-muted"
-          >
-            Reach out to us for a free consultation today
-          </motion.p>
+          />
         </div>
 
         <div className="mt-14 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -81,13 +78,27 @@ export default function Contact() {
                 <div className="flex h-11 w-11 items-center justify-center rounded-full bg-dark text-white">
                   <Icon size={18} />
                 </div>
-                <span className="mt-5 text-xs font-medium text-ink-muted">
-                  {c.label}
-                </span>
-                <p className="mt-1 font-display text-lg font-medium break-words text-ink">
-                  {c.value}
-                </p>
-                <p className="mt-2 text-sm text-accent">{c.note}</p>
+                <BlurText
+                  as="span"
+                  text={c.label}
+                  delay={16}
+                  stepDuration={0.18}
+                  className="mt-5 text-xs font-medium text-ink-muted"
+                />
+                <BlurText
+                  as="p"
+                  text={c.value}
+                  delay={18}
+                  stepDuration={0.2}
+                  className="mt-1 font-display text-lg font-medium break-words text-ink"
+                />
+                <BlurText
+                  as="p"
+                  text={c.note}
+                  delay={16}
+                  stepDuration={0.18}
+                  className="mt-2 text-sm text-accent"
+                />
               </motion.div>
             );
 
